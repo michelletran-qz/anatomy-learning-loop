@@ -1,0 +1,64 @@
+/* Assembly — typography tokens
+   Source: quizlet-design-tokens tokens/typography.json + ref-typography
+   One family: Hurme Geometric Sans 2. Headers = Bold (700), Subheaders = SemiBold (600), Body = Regular (400). */
+
+:root {
+  --font-family: "Hurme Geometric Sans 2", -apple-system, "Segoe UI", sans-serif;
+
+  --font-weight-header: 700;
+  --font-weight-subheader: 600;
+  --font-weight-body: 400;
+
+  /* Headers — Bold */
+  --type-h1-size: 44px;  --type-h1-line: 56px;
+  --type-h2-size: 32px;  --type-h2-line: 40px;
+  --type-h3-size: 24px;  --type-h3-line: 32px;
+  --type-h4-size: 20px;  --type-h4-line: 28px;
+  --type-h5-size: 16px;  --type-h5-line: 24px;
+
+  /* Subheaders — SemiBold */
+  --type-s1-size: 24px;  --type-s1-line: 36px;
+  --type-s2-size: 20px;  --type-s2-line: 28px;
+  --type-s3-size: 16px;  --type-s3-line: 24px;
+  --type-s4-size: 14px;  --type-s4-line: 20px;
+  --type-s5-size: 12px;  --type-s5-line: 16px;
+
+  /* Body — Regular */
+  --type-b1-size: 24px;  --type-b1-line: 32px;
+  --type-b2-size: 20px;  --type-b2-line: 28px;
+  --type-b3-size: 16px;  --type-b3-line: 24px;
+  --type-b4-size: 14px;  --type-b4-line: 20px;
+  --type-b5-size: 12px;  --type-b5-line: 16px;
+}
+
+/* Utility classes — letter-spacing is always 0, casing is always sentence case */
+.type-h1, .type-h2, .type-h3, .type-h4, .type-h5 {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-header);
+  letter-spacing: 0;
+}
+.type-s1, .type-s2, .type-s3, .type-s4, .type-s5 {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-subheader);
+  letter-spacing: 0;
+}
+.type-b1, .type-b2, .type-b3, .type-b4, .type-b5 {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-body);
+  letter-spacing: 0;
+}
+.type-h1 { font-size: var(--type-h1-size); line-height: var(--type-h1-line); }
+.type-h2 { font-size: var(--type-h2-size); line-height: var(--type-h2-line); }
+.type-h3 { font-size: var(--type-h3-size); line-height: var(--type-h3-line); }
+.type-h4 { font-size: var(--type-h4-size); line-height: var(--type-h4-line); }
+.type-h5 { font-size: var(--type-h5-size); line-height: var(--type-h5-line); }
+.type-s1 { font-size: var(--type-s1-size); line-height: var(--type-s1-line); }
+.type-s2 { font-size: var(--type-s2-size); line-height: var(--type-s2-line); }
+.type-s3 { font-size: var(--type-s3-size); line-height: var(--type-s3-line); }
+.type-s4 { font-size: var(--type-s4-size); line-height: var(--type-s4-line); }
+.type-s5 { font-size: var(--type-s5-size); line-height: var(--type-s5-line); }
+.type-b1 { font-size: var(--type-b1-size); line-height: var(--type-b1-line); }
+.type-b2 { font-size: var(--type-b2-size); line-height: var(--type-b2-line); }
+.type-b3 { font-size: var(--type-b3-size); line-height: var(--type-b3-line); }
+.type-b4 { font-size: var(--type-b4-size); line-height: var(--type-b4-line); }
+.type-b5 { font-size: var(--type-b5-size); line-height: var(--type-b5-line); }

@@ -1,0 +1,54 @@
+/* Assembly — spacing, sizing, radius, stroke, shadow tokens
+   Source: quizlet-design-tokens tokens/variables.json (ref-spacing, ref-size, ref-radius, ref-stroke, ref-shadow) */
+
+:root {
+  /* ── spacing ─────────────────────────────── */
+  --spacing-none: 0px;
+  --spacing-xx-small: 4px;
+  --spacing-x-small: 8px;
+  --spacing-small: 16px;
+  --spacing-medium: 24px;
+  --spacing-large: 32px;
+  --spacing-x-large: 48px;
+  --spacing-xx-large: 64px;
+  /* exceptions */
+  --spacing-2: 2px;
+  --spacing-6: 6px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-20: 20px;
+
+  /* ── size (icons, controls) ──────────────── */
+  --size-none: 0px;
+  --size-small: 16px;
+  --size-medium: 24px;
+  --size-large: 32px;
+  --size-x-large: 48px;
+  --size-xx-large: 64px;
+  --size-xxx-large: 88px;
+  --size-xxxx-large: 96px;
+  --size-avatar-medium: 40px;
+
+  /* ── radius ──────────────────────────────── */
+  --radius-none: 0px;
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 16px;
+  --radius-x-large: 24px;
+  --radius-xx-large: 32px;
+  --radius-xxx-large: 48px;
+  --radius-full: 200px;
+  --radius-12: 12px;
+
+  /* ── stroke ──────────────────────────────── */
+  --stroke-thin: 1px;
+  --stroke-regular: 2px;
+
+  /* ── shadow (Shadow.ts: XSmall→XLarge composed with otherShadow #282E3E1A) ── */
+  --shadow-color: #282E3E1A;
+  --shadow-x-small: 0 1px 3px var(--shadow-color);
+  --shadow-small: 0 2px 4px var(--shadow-color);
+  --shadow-medium: 0 4px 16px var(--shadow-color);
+  --shadow-large: 0 4px 32px var(--shadow-color);
+  --shadow-x-large: 0 0 32px var(--shadow-color);
+}

@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/tokens/animation.css">
+  <link rel="stylesheet" href="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/styles.css">
+  <script src="_ds/core-assembly-9b0bbefd-4164-4144-98c3-68ef3d19b020/_ds_bundle.js"></script>
+  <style>
+    * { -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--gray-300); font-family: var(--font-family); }
+    a { color: var(--interactive-text-fg); text-decoration: none; }
+    a:hover { color: var(--interactive-text-fg-hover); }
+    .alp-scroll::-webkit-scrollbar { width: 0; height: 0; }
+    .alp-scroll { scrollbar-width: none; }
+    @keyframes alpPop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes alpShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    @keyframes alpUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes alpFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes alpEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes alpPing { 0% { transform: scale(0.65); opacity: 0.8; } 100% { transform: scale(2.2); opacity: 0; } }
+    @keyframes alpArmed { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    @keyframes alpDrop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 16px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;gap:4px;padding:5px;border-radius:200px;background:var(--gray-200);box-shadow:0 1px 3px rgba(40,46,62,0.10);">
+    <span style="font-size:11px;font-weight:700;letter-spacing:0.02em;color:var(--text-secondary);padding:0 10px 0 8px;">Progress variant</span>
+    <sc-for list="{{ variantTabs }}" as="tab" hint-placeholder-count="1">
+      <button onClick="{{ tab.onClick }}" style="{{ tab.css }}">{{ tab.label }}</button>
+    </sc-for>
+  </div>
+  <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+    <div style="position:relative;height:100%;background:var(--surface-base);overflow:hidden;display:flex;flex-direction:column;font-family:var(--font-family);">
+
+      <!-- header -->
+      <div style="flex: none; display: flex; align-items: center; justify-content: space-around; gap: 0px; padding: 60px 16px 10px">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          
+          
+          
+        </div>
+        <sc-if value="{{ inSession }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: none; padding: 4px 20px 14px; display: flex; flex-direction: row; gap: 32px; border-bottom: 1px solid var(--border-primary); width: 100%; padding-right: 0px; padding-top: 16px; padding-left: 0px; padding-bottom: 16px; justify-content: space-between; align-items: center">
+          <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; width: 100%"><sc-if value="{{ barIsV1 }}" hint-placeholder-val="{{ true }}"><div style="position:relative;width:100%;height:32px;overflow:hidden;">
+            <!-- decorative pill rail -->
+            <div style="position:absolute;left:0;right:0;top:8px;height:16px;display:flex;gap:6px;align-items:center;">
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+            </div>
+            <!-- filled track to the left of the puck (correctness = progress) -->
+            <div style="{{ qaFillCss }}"></div>
+            <!-- right-edge fade before total -->
+            <div style="position:absolute;right:41px;top:0;width:64px;height:32px;background:linear-gradient(90deg, rgba(255,255,255,0), var(--surface-base));pointer-events:none;"></div>
+            <!-- leading counter badge (answered count, colored by last result) -->
+            <div style="{{ qaBadgeCss }}">{{ qaCount }}</div>
+            <!-- trailing total badge -->
+          </div></sc-if><sc-if value="{{ ringsIsV1 }}" hint-placeholder-val="{{ true }}"><div onClick="{{ onToggleRings }}" style="display: flex; align-items: center; gap: 8px; cursor:pointer; user-select:none;">
+                <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary)">Concept progress</span>
+                <div style="display:flex;gap:5px;">
+                  <sc-for list="{{ masteryDots }}" as="dot" hint-placeholder-count="3">
+                    <span style="{{ dot.css }}"></span>
+                  </sc-for>
+                </div>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="{{ ringsCaretCss }}"><path d="M6 9l6 6 6-6" stroke="var(--text-secondary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div></sc-if><sc-if value="{{ barIsV2 }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:100%;height:32px;overflow:hidden;">
+            <div style="position:absolute;left:0;right:0;top:8px;height:16px;display:flex;gap:6px;align-items:center;">
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+              <span style="flex:1;height:16px;border-radius:200px;background:var(--gray-300);"></span>
+            </div>
+            <div style="{{ qaFillCss }}"></div>
+            <div style="position:absolute;right:41px;top:0;width:64px;height:32px;background:linear-gradient(90deg, rgba(255,255,255,0), var(--surface-base));pointer-events:none;"></div>
+            <div style="{{ qaBadgeCss }}">{{ qaCount }}</div>
+          </div></sc-if><sc-if value="{{ ringsIsV2 }}" hint-placeholder-val="{{ false }}"><div onClick="{{ onToggleRings }}" style="display: flex; align-items: center; gap: 8px; cursor:pointer; user-select:none;">
+                <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary)">Concept progress</span>
+                <div style="display:flex;gap:5px;">
+                  <sc-for list="{{ masteryDots }}" as="dot" hint-placeholder-count="3">
+                    <span style="{{ dot.css }}"></span>
+                  </sc-for>
+                </div>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="{{ ringsCaretCss }}"><path d="M6 9l6 6 6-6" stroke="var(--text-secondary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div></sc-if><sc-if value="{{ isV3 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;width:100%;">
+                <sc-for list="{{ pctRings }}" as="pr" hint-placeholder-count="3">
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;">
+                    <div style="position:relative;width:54px;height:54px;">
+                      <svg width="54" height="54" viewBox="0 0 200 200" style="transform:rotate(-90deg);">
+                        <circle cx="100" cy="100" r="84" fill="none" stroke="#EDEFF4" stroke-width="18"></circle>
+                        <circle cx="100" cy="100" r="84" fill="none" stroke="{{ pr.color }}" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{ pr.circ }}" stroke-dashoffset="{{ pr.offset }}" style="transition:stroke-dashoffset 0.5s var(--ease-persist),stroke 0.3s;"></circle>
+                      </svg>
+                      <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--text-primary);">{{ pr.pctLabel }}</span>
+                    </div>
+                    <span style="font-size:11px;font-weight:600;line-height:1.15;text-align:center;color:var(--text-secondary);">{{ pr.name }}</span>
+                  </div>
+                </sc-for>
+              </div></sc-if></div>
+          
+        <button onClick="{{ onExit }}" aria-label="Exit session" style="flex:none;width:36px;height:36px;border-radius:50%;border:none;background:var(--interactive-bg-tertiary);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+          </button></div>
+        </sc-if>
+      </div>
+
+      <!-- progress area -->
+      <sc-if value="{{ inSession }}" hint-placeholder-val="{{ true }}">
+        
+      </sc-if>
+
+      <!-- SCROLLING CONTENT -->
+      <div class="alp-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;">
+
+        <!-- ===== SETUP ===== -->
+        <sc-if value="{{ isSetupNormal }}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 20px 24px 32px; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; gap: 16px">
+            <span style="font-size: 16px; font-weight: 600; letter-spacing: 0px; text-transform: none; color: var(--text-secondary); line-height: 1.25">Today's session</span><h1 style="margin: 0 0 8px; font-size: 40px; line-height: 40px; font-weight: 700; color: var(--text-primary)">Heart anatomy</h1><div style="flex:none;display:flex;justify-content:center;padding:12px 0 20px;">
+              <img src="assets/heart-whole.png" alt="Human heart" style="width: 150px; height: auto">
+            </div><span style="font-size: 16px; font-weight: 600; letter-spacing: 0px; text-transform: none; color: var(--text-secondary); line-height: 1.25">Focus on</span>
+            
+            
+
+            <sc-if value="{{ startThreeBoxes }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;margin-bottom:24px;">
+              <div style="flex:1;padding:14px;border-radius:16px;background:var(--twilight-100);text-align:center;">
+                <div style="font-size:22px;font-weight:700;color:var(--twilight-700);">3</div>
+                <div style="font-size:12px;font-weight:600;color:var(--twilight-700);">depth levels</div>
+              </div>
+              <div style="flex:1;padding:14px;border-radius:16px;background:var(--skyblue-100);text-align:center;">
+                <div style="font-size:22px;font-weight:700;color:var(--skyblue-500);">6</div>
+                <div style="font-size:12px;font-weight:600;color:var(--skyblue-500);">question types</div>
+              </div>
+              <div style="flex:1;padding:14px;border-radius:16px;background:var(--mint-100);text-align:center;">
+                <div style="font-size:22px;font-weight:700;color:var(--mint-600);">~9</div>
+                <div style="font-size:12px;font-weight:600;color:var(--mint-600);">questions</div>
+              </div>
+            </div></sc-if><sc-if value="{{ startOneBox }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;margin-bottom:24px;">
+              
+            </div></sc-if><sc-if value="{{ startPlainConcepts }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+              
+              <sc-for list="{{ conceptList }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--gray-200);">
+                  
+                  <span style="flex:1;font-size:16px;font-weight:600;color:var(--text-primary);">{{ c.name }}</span>
+                  <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">{{ c.sub }}</span>
+                </div>
+              </sc-for>
+            </div></sc-if><sc-if value="{{ startModules }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+              <sc-for list="{{ conceptModules }}" as="mod" hint-placeholder-count="3">
+                <div style="border-radius:28px;background:#fff;box-shadow:inset 0 0 0 2px rgb(237,239,244),0 4px 0 0 rgb(199,218,255);padding:20px 22px;display:flex;flex-direction:column;gap:18px;">
+                  <div onClick="{{ mod.onToggle }}" style="display:flex;align-items:center;gap:16px;cursor:pointer;user-select:none;">
+                    <div style="position:relative;width:48px;height:48px;flex:none;">
+                      <svg width="48" height="48" viewBox="0 0 200 200" style="transform:rotate(-90deg);">
+                        <circle cx="100" cy="100" r="84" fill="none" stroke="#EDEFF4" stroke-width="18"></circle>
+                        <circle cx="100" cy="100" r="84" fill="none" stroke="{{ mod.ringColor }}" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{ mod.circ }}" stroke-dashoffset="{{ mod.offset }}" style="transition:stroke-dashoffset 0.5s var(--ease-persist),stroke 0.3s;"></circle>
+                      </svg>
+                      <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:rgb(40,46,62);">{{ mod.pctLabel }}</span>
+                    </div>
+                    <span style="flex:1;min-width:0;font-size:16px;font-weight:700;line-height:24px;color:rgb(30,33,51);">{{ mod.name }}</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="{{ mod.caretCss }}"><path d="M6 9l6 6 6-6" stroke="rgb(88,99,128)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </div>
+                  <sc-if value="{{ mod.open }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;">
+                    <sc-for list="{{ mod.rows }}" as="row" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;">
+                        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;">
+                          <span style="flex:1;min-width:0;font-size:16px;font-weight:600;line-height:24px;color:rgb(40,46,62);">{{ row.title }}</span>
+                          <span style="{{ row.pillCss }}">{{ row.pctLabel }}</span>
+                        </div>
+                        <sc-if value="{{ row.showDivider }}" hint-placeholder-val="{{ true }}"><div style="height:1px;background:rgb(252,240,255);"></div></sc-if>
+                      </div>
+                    </sc-for>
+                  </div></sc-if>
+                </div>
+              </sc-for>
+            </div></sc-if>
+
+            
+
+          </div>
+        </sc-if>
+
+        <!-- ===== QUESTION ===== -->
+        <sc-if value="{{ isQuestion }}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 18px 20px 28px; animation: alpEnter 0.28s var(--ease-persist); display: flex; flex-direction: column; gap: 12px">
+
+            <!-- concept + depth labels -->
+            <sc-if value="{{ showQPills }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+              <sc-if value="{{ showConceptPill }}" hint-placeholder-val="{{ true }}"><span style="{{ qConceptCss }}">{{ qConceptName }}</span></sc-if>
+              <sc-if value="{{ showDepthPill }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:200px;background:var(--gray-200);color:var(--text-secondary);font-size:12px;font-weight:600;">
+                {{ qDepthLabel }}
+              </span></sc-if>
+            </div></sc-if>
+
+            <h2 style="margin:0 0 18px;font-size:22px;line-height:30px;font-weight:700;color:var(--text-primary);">{{ qPrompt }}</h2>
+
+            <!-- image (occlusion / image-mcq) -->
+            <sc-if value="{{ isImageQ }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;justify-content:center;margin-bottom:18px;">
+                <div style="position:relative;width:196px;aspect-ratio:1342 / 1767;background:var(--gray-200);border-radius:16px;overflow:hidden;">
+                  <img src="assets/heart-cross-section.png" alt="Heart cross-section" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+                  <div style="{{ qOverlayCss }}">{{ qOverlayGlyph }}</div>
+                  <sc-if value="{{ showQLabel }}" hint-placeholder-val="{{ false }}">
+                    <div style="{{ qLabelCss }}">{{ qLabelText }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- diagram labeling (tap & place, 4 at a time) -->
+            <sc-if value="{{ isLabel }}" hint-placeholder-val="{{ false }}">
+              <div style="position:relative;width:230px;aspect-ratio:1342 / 1767;margin:0 auto 16px;">
+                <img src="assets/heart-cross-section.png" alt="Heart cross-section" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;">
+                <sc-for list="{{ labelPins }}" as="pin" hint-placeholder-count="4">
+                  <div onClick="{{ pin.onClick }}" style="{{ pin.wrap }}">
+                    <span style="{{ pin.ring }}"></span>
+                    <sc-if value="{{ pin.hasTag }}" hint-placeholder-val="{{ false }}"><span style="{{ pin.tag }}">{{ pin.tagText }}</span></sc-if>
+                    <span style="{{ pin.dot }}">{{ pin.glyph }}</span>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ labelArmed }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);background:var(--twilight-500);color:#fff;font-size:11px;font-weight:600;padding:5px 11px;border-radius:200px;white-space:nowrap;box-shadow:var(--shadow-small);">Tap where “{{ labelArmLabel }}” goes ↑</div>
+                </sc-if>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                <sc-for list="{{ labelBank }}" as="chip" hint-placeholder-count="4">
+                  <button onClick="{{ chip.onClick }}" style="{{ chip.css }}">{{ chip.label }}</button>
+                </sc-for>
+                <sc-if value="{{ labelBankEmpty }}" hint-placeholder-val="{{ false }}"><span style="color:var(--text-secondary);font-size:13px;align-self:center;">All labels placed — tap Check.</span></sc-if>
+              </div>
+            </sc-if>
+
+            <!-- image-answer MCQ (frame 8 — 2×2 image cards) -->
+            <sc-if value="{{ isImageGrid }}" hint-placeholder-val="{{ false }}">
+              <div style="{{ gridInstrCss }}">{{ gridInstr }}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <sc-for list="{{ gridOptions }}" as="opt" hint-placeholder-count="4">
+                  <button onClick="{{ opt.onClick }}" style="{{ opt.css }}">
+                    <div style="{{ opt.imgCss }}"></div>
+                    <sc-if value="{{ opt.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="{{ opt.badgeCss }}">{{ opt.badge }}</span></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <!-- wrong-answer reassurance (screen 6) -->
+            <sc-if value="{{ isWrong }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:14px;line-height:20px;font-weight:600;color:var(--sherbert-500);margin-bottom:12px;">No sweat, you're still learning!</div>
+            </sc-if>
+
+            <!-- MCQ / image-mcq / occlusion options -->
+            <sc-if value="{{ hasOptions }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ options }}" as="opt" hint-placeholder-count="4">
+                  <button onClick="{{ opt.onClick }}" style="{{ opt.css }}">
+                    <span style="{{ opt.markCss }}">{{ opt.mark }}</span>
+                    <span style="width: 100%">{{ opt.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <!-- FITB -->
+            <sc-if value="{{ isFITB }}" hint-placeholder-val="{{ false }}">
+              <input value="{{ textVal }}" onInput="{{ onText }}" placeholder="Type your answer" style="{{ fitbCss }}">
+            </sc-if>
+
+            <!-- WRITTEN -->
+            <sc-if value="{{ isWritten }}" hint-placeholder-val="{{ false }}">
+              <textarea value="{{ textVal }}" onInput="{{ onText }}" placeholder="Write your answer in your own words…" rows="5" style="{{ writtenCss }}"></textarea>
+              <sc-if value="{{ writtenNeedsGrade }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top:14px;padding:16px;border-radius:16px;background:var(--gray-200);animation:alpEnter 0.25s var(--ease-persist);">
+                  <div style="font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0px; color: var(--text-secondary); margin-bottom: 6px">Model answer</div>
+                  <div style="font-size:15px;line-height:22px;color:var(--text-primary);">{{ qModel }}</div>
+                </div>
+                <div style="margin-top:12px;font-size:14px;font-weight:600;color:var(--text-secondary);text-align:center;">How did you do?</div>
+                <div style="display:flex;gap:10px;margin-top:10px;">
+                  <button onClick="{{ onGradeMiss }}" style="flex:1;height:48px;border-radius:200px;border:2px solid var(--border-primary);background:var(--surface-base);color:var(--text-primary);font-family:var(--font-family);font-size:15px;font-weight:600;cursor:pointer;">I missed it</button>
+                  <button onClick="{{ onGradeRight }}" style="flex: 1; height: 48px; border-radius: 200px; border: none; color: #fff; font-family: var(--font-family); font-size: 15px; font-weight: 600; cursor: pointer; background-color: var(--mint-600)">I got it right</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ writtenWrong }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:14px;padding:16px;border-radius:16px;background:var(--gray-200);animation:alpEnter 0.25s var(--ease-persist);">
+                  <div style="font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0px; color: var(--text-secondary); margin-bottom: 6px">Correct answer</div>
+                  <div style="font-size:15px;line-height:22px;color:var(--text-primary);">{{ qModel }}</div>
+                </div>
+              </sc-if>
+            </sc-if>
+
+            <!-- inline result banner -->
+            <sc-if value="{{ showResult }}" hint-placeholder-val="{{ false }}">
+              
+            </sc-if>
+
+          </div>
+        </sc-if>
+
+        <!-- ===== REPORT ===== -->
+        <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:24px 22px 32px;animation:alpEnter 0.3s var(--ease-persist);">
+            <div style="text-align: center; margin-bottom: 24px">
+              
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--text-secondary); text-align: left; font-weight: 600">{{ reportSubtitle }}</p><h1 style="margin: 0 0 6px; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--text-primary); text-align: left">{{ reportTitle }}</h1>
+              
+            </div>
+
+            <div style="border-radius: 16px; padding: 20px; margin-bottom: 22px; background-color: var(--gray-200)">
+              <div style="font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-family)">{{ reportSummaryTitle }}</div>
+              <div style="font-size:14px;line-height:22px;font-weight:400;color:var(--text-secondary);margin-top:12px;">{{ reportSummaryBody }}</div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-bottom:22px;">
+              <div style="flex:1;padding:16px 10px;border-radius:16px;background:var(--twilight-100);text-align:center;">
+                <div style="font-size:24px;font-weight:700;color:var(--twilight-700);">{{ statMastered }}</div>
+                <div style="font-size:12px;font-weight:600;color:var(--twilight-700);">mastered</div>
+              </div>
+              <div style="flex:1;padding:16px 10px;border-radius:16px;background:var(--mint-100);text-align:center;">
+                <div style="font-size:24px;font-weight:700;color:var(--mint-600);">{{ statAccuracy }}</div>
+                <div style="font-size:12px;font-weight:600;color:var(--mint-600);">accuracy</div>
+              </div>
+              <div style="flex:1;padding:16px 10px;border-radius:16px;background:var(--sherbert-100);text-align:center;">
+                <div style="font-size:24px;font-weight:700;color:var(--sherbert-500);">{{ statTime }}</div>
+                <div style="font-size:12px;font-weight:600;color:var(--sherbert-500);">time</div>
+              </div>
+            </div>
+
+            <div style="font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0px; color: var(--text-secondary); margin-bottom: 10px">By concept</div>
+            <sc-if value="{{ reportModules }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+              <sc-for list="{{ conceptModules }}" as="mod" hint-placeholder-count="3">
+                <div style="border-radius:28px;background:#fff;box-shadow:inset 0 0 0 2px rgb(237,239,244),0 4px 0 0 rgb(199,218,255);padding:20px 22px;display:flex;flex-direction:column;gap:18px;">
+                  <div onClick="{{ mod.onToggle }}" style="display:flex;align-items:center;gap:16px;cursor:pointer;user-select:none;">
+                    <div style="position:relative;width:48px;height:48px;flex:none;">
+                      <svg width="48" height="48" viewBox="0 0 200 200" style="transform:rotate(-90deg);">
+                        <circle cx="100" cy="100" r="84" fill="none" stroke="#EDEFF4" stroke-width="18"></circle>
+                        <circle cx="100" cy="100" r="84" fill="none" stroke="{{ mod.ringColor }}" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{ mod.circ }}" stroke-dashoffset="{{ mod.offset }}" style="transition:stroke-dashoffset 0.5s var(--ease-persist),stroke 0.3s;"></circle>
+                      </svg>
+                      <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:rgb(40,46,62);">{{ mod.pctLabel }}</span>
+                    </div>
+                    <span style="flex:1;min-width:0;font-size:16px;font-weight:700;line-height:24px;color:rgb(30,33,51);">{{ mod.name }}</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="{{ mod.caretCss }}"><path d="M6 9l6 6 6-6" stroke="rgb(88,99,128)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </div>
+                  <sc-if value="{{ mod.open }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;">
+                    <sc-for list="{{ mod.rows }}" as="row" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;">
+                        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;">
+                          <span style="flex:1;min-width:0;font-size:16px;font-weight:600;line-height:24px;color:rgb(40,46,62);">{{ row.title }}</span>
+                          <span style="{{ row.pillCss }}">{{ row.pctLabel }}</span>
+                        </div>
+                        <sc-if value="{{ row.showDivider }}" hint-placeholder-val="{{ true }}"><div style="height:1px;background:rgb(252,240,255);"></div></sc-if>
+                      </div>
+                    </sc-for>
+                  </div></sc-if>
+                </div>
+              </sc-for>
+            </div></sc-if><sc-if value="{{ reportRowsShown }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+              <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="3">
+                <div style="padding:14px 16px;border-radius:16px;background:var(--gray-200);">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                    
+                    <span style="flex:1;font-size:15px;font-weight:700;color:var(--text-primary);">{{ r.name }}</span>
+                    <span style="{{ r.statusCss }}">{{ r.status }}</span>
+                  </div>
+                  <div style="height:6px;border-radius:200px;background:var(--progress-empty);overflow:hidden;">
+                    <div style="{{ r.barCss }}"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:600;color:var(--text-secondary);">
+                    <span>Reached: {{ r.depthReached }}</span>
+                    <span>{{ r.correct }} correct · {{ r.attempts }} attempts</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div></sc-if>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <!-- FOOTER ACTION -->
+      <sc-if value="{{ isSetupNormal }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none;padding:14px 20px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--border-primary);background:var(--surface-base);">
+          <button onClick="{{ onStart }}" style="width:100%;height:56px;border:none;border-radius:200px;background:var(--interactive-bg-primary);color:var(--interactive-fg-primary);font-family:var(--font-family);font-size:16px;font-weight:600;cursor:pointer;transition:var(--transition-base);">{{ startCta }}</button>
+        </div>
+      </sc-if>
+
+      <!-- FOOTER ACTION -->
+      <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:none;padding:14px 20px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--border-primary);background:var(--surface-base);">
+          <button onClick="{{ onRestart }}" style="width:100%;height:56px;border:none;border-radius:200px;background:var(--interactive-bg-primary);color:var(--interactive-fg-primary);font-family:var(--font-family);font-size:16px;font-weight:600;cursor:pointer;">Study again</button>
+        </div>
+      </sc-if>
+
+      <!-- FOOTER ACTION -->
+      <sc-if value="{{ showFooter }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: none; padding: 14px 20px calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border-primary); background: var(--surface-base); display: flex; gap: 16px; align-items: center; padding-top: 24px">
+          <sc-if value="{{ showCheck }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ onFooter }}" disabled="{{ footerDisabled }}" style="{{ footerCss }}">Check</button>
+          </sc-if>
+          <sc-if value="{{ isWrong }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ remedPending }}" hint-placeholder-val="{{ false }}">
+              <div style="width:100%;display:flex;flex-direction:column;gap:24px;">
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                  <div style="font-size:16px;font-weight:600;line-height:24px;color:var(--text-primary);">{{ remedNoticeTitle }}</div>
+                  <div style="font-size: 15px; font-weight: 400; line-height: 20px; color: var(--text-secondary)">{{ remedNoticeBody }}</div>
+                </div>
+                <x-import component-from-global-scope="QuizletAssemblyDesignSystem_9b0bbe.Button" variant="primary" size="xlarge" full-width="{{ true }}" onClick="{{ onContinue }}" hint-size="100%,56px">Start focus lesson</x-import>
+              </div>
+            </sc-if>
+            <sc-if value="{{ notRemedPending }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:1;min-width:0;">
+                <x-import component-from-global-scope="QuizletAssemblyDesignSystem_9b0bbe.Button" variant="secondary" size="xlarge" full-width="{{ true }}" onClick="{{ onWhy }}" hint-size="100%,56px">Why?</x-import>
+              </div>
+              <div style="flex:none;width:132px;">
+                <x-import component-from-global-scope="QuizletAssemblyDesignSystem_9b0bbe.Button" variant="primary" size="xlarge" full-width="{{ true }}" onClick="{{ onContinue }}" hint-size="132px,56px">Continue</x-import>
+              </div>
+            </sc-if>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ===== LEVEL-UP POPUP (slides out from under the concept-progress indicator) ===== -->
+      <sc-if value="{{ showRingsV1 }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ onToggleRings }}" style="position:absolute;inset:0;z-index:25;"></div>
+        <div style="position:absolute;top:150px;left:16px;z-index:26;width:280px;background:var(--surface-base);box-shadow:0 12px 32px rgba(40,46,62,0.20);border-radius:16px;padding:16px;animation:alpDrop 0.3s var(--ease-persist);">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.02em;color:var(--text-secondary);margin-bottom:14px;">Concept progress</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ ringConcepts }}" as="rc" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <svg width="40" height="40" viewBox="0 0 200 200" style="flex:none;">
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="{{ rc.ring1 }}" stroke-width="24"></circle>
+                  <circle cx="100" cy="100" r="58" fill="none" stroke="{{ rc.ring2 }}" stroke-width="24"></circle>
+                  <circle cx="100" cy="100" r="32" fill="none" stroke="{{ rc.ring3 }}" stroke-width="24"></circle>
+                </svg>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:700;color:var(--text-primary);">{{ rc.name }}</div>
+                  <div style="{{ rc.statusCss }}">{{ rc.status }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-primary);">
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#4255FF;"></span><span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Recall</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#FF983A;"></span><span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Understand</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#009AA4;"></span><span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Apply</span></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showRingsV2 }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ onToggleRings }}" style="position:absolute;inset:0;z-index:25;"></div>
+        <div style="position:absolute;top:150px;left:16px;z-index:26;width:280px;background:var(--surface-base);box-shadow:0 12px 32px rgba(40,46,62,0.20);border-radius:16px;padding:16px;animation:alpDrop 0.3s var(--ease-persist);">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.02em;color:var(--text-secondary);margin-bottom:14px;">Concept progress</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ ringConcepts }}" as="rc" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <svg width="40" height="40" viewBox="0 0 200 200" style="flex:none;">
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="{{ rc.ring1 }}" stroke-width="24"></circle>
+                  <circle cx="100" cy="100" r="58" fill="none" stroke="{{ rc.ring2 }}" stroke-width="24"></circle>
+                  <circle cx="100" cy="100" r="32" fill="none" stroke="{{ rc.ring3 }}" stroke-width="24"></circle>
+                </svg>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:700;color:var(--text-primary);">{{ rc.name }}</div>
+                  <div style="{{ rc.statusCss }}">{{ rc.status }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-primary);">
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#4255FF;"></span><span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Recall</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#FF983A;"></span><span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Understand</span></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#009AA4;"></span><span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Apply</span></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showLevelUpV1 }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:150px;left:16px;z-index:26;display:flex;align-items:center;gap:10px;background:var(--surface-base);box-shadow:0 10px 28px rgba(40,46,62,0.18);border-radius:14px;padding:8px 14px 8px 8px;animation:alpDrop 0.34s var(--ease-persist);">
+          <svg width="34" height="34" viewBox="0 0 200 200" style="flex:none;">
+            <circle cx="100" cy="100" r="84" fill="none" stroke="{{ levelUpRing1 }}" stroke-width="24"></circle>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="{{ levelUpRing2 }}" stroke-width="24"></circle>
+            <circle cx="100" cy="100" r="32" fill="none" stroke="{{ levelUpRing3 }}" stroke-width="24"></circle>
+          </svg>
+          <div style="display:flex;flex-direction:column;line-height:1.2;">
+            <span style="font-size:13px;font-weight:700;color:var(--text-primary);">{{ levelUpConcept }}</span>
+            <span style="{{ levelUpSubCss }}">Leveled up · {{ levelUpLevel }}</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showLevelUpV2 }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:150px;left:16px;z-index:26;display:flex;align-items:center;gap:10px;background:var(--surface-base);box-shadow:0 10px 28px rgba(40,46,62,0.18);border-radius:14px;padding:8px 14px 8px 8px;animation:alpDrop 0.34s var(--ease-persist);">
+          <svg width="34" height="34" viewBox="0 0 200 200" style="flex:none;">
+            <circle cx="100" cy="100" r="84" fill="none" stroke="{{ levelUpRing1 }}" stroke-width="24"></circle>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="{{ levelUpRing2 }}" stroke-width="24"></circle>
+            <circle cx="100" cy="100" r="32" fill="none" stroke="{{ levelUpRing3 }}" stroke-width="24"></circle>
+          </svg>
+          <div style="display:flex;flex-direction:column;line-height:1.2;">
+            <span style="font-size:13px;font-weight:700;color:var(--text-primary);">{{ levelUpConcept }}</span>
+            <span style="{{ levelUpSubCss }}">Leveled up · {{ levelUpLevel }}</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== EXPLANATION CARD (screen 7 — only after a wrong answer) ===== -->
+      <sc-if value="{{ showExplain }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ onCloseExplain }}" style="position:absolute;inset:0;z-index:20;"></div>
+        <div style="position:absolute;left:0;right:0;bottom:104px;z-index:21;background:var(--surface-base);border-radius:16px 16px 0 0;box-shadow:0 0 32px rgba(40,46,62,0.1);padding:24px;animation:alpUp 0.3s var(--ease-persist);">
+          <button onClick="{{ onCloseExplain }}" aria-label="Close" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border:none;border-radius:50%;background:var(--interactive-bg-tertiary);color:var(--gray-600);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+          </button>
+          <div style="font-size:16px;font-weight:600;line-height:24px;color:var(--text-primary);margin-bottom:16px;">Why?</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;height:20px;padding:2px 8px;border-radius:200px;background:var(--pill-metadata-secondary-bg);color:var(--pill-metadata-secondary-fg);font-size:12px;font-weight:600;line-height:16px;">{{ explainPill1 }}</span>
+            <sc-if value="{{ hasContrast }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:12px;font-weight:600;color:var(--sherbert-500);">{{ explainContrast }}</span>
+            </sc-if>
+            <sc-if value="{{ hasPill2 }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-flex;align-items:center;height:20px;padding:2px 8px;border-radius:200px;background:var(--pill-metadata-secondary-bg);color:var(--pill-metadata-secondary-fg);font-size:12px;font-weight:600;line-height:16px;">{{ explainPill2 }}</span>
+            </sc-if>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:24px;font-weight:400;color:var(--text-primary);">{{ explainBody }}</p>
+        </div>
+      </sc-if>
+
+      <!-- ===== DEEP REMEDIATION (screens 15 & 16) ===== -->
+      <sc-if value="{{ remedActive }}" hint-placeholder-val="{{ false }}">
+        <div data-theme="dark" style="position:absolute;inset:0;z-index:30;background:#0A092D;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-family);animation:alpEnter 0.3s var(--ease-persist);">
+
+          <!-- bottom gradient blobs -->
+          <div style="position:absolute;left:0;right:0;bottom:-120px;height:360px;overflow:hidden;pointer-events:none;">
+            <div style="position:absolute;left:200px;bottom:20px;width:165px;height:280px;border-radius:50%;background:#4255FF;filter:blur(70px);opacity:0.55;"></div>
+            <div style="position:absolute;left:20px;bottom:-40px;width:200px;height:300px;border-radius:50%;background:#51CFFF;filter:blur(70px);opacity:0.45;"></div>
+          </div>
+
+          <!-- sticky top bar -->
+          <div style="position:relative;z-index:2;flex:none;padding:52px 24px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="min-width:0;">
+              <sc-if value="{{ remedIsCheck }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:16px;font-weight:600;line-height:24px;color:#D9DDE8;">Lesson</div>
+                <div style="font-size:20px;font-weight:600;line-height:28px;color:#F6F7FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ remedTitle }}</div>
+              </sc-if>
+            </div>
+            <div style="flex:none;">
+              <x-import component-from-global-scope="QuizletAssemblyDesignSystem_9b0bbe.Button" variant="secondary" size="large" onClick="{{ onRemedSkip }}" hint-size="84px,48px">Got it</x-import>
+            </div>
+          </div>
+
+          <div class="alp-scroll" style="position:relative;z-index:2;flex:1;overflow-y:auto;padding:8px 24px 24px;">
+
+            <!-- Step 1: lesson -->
+            <sc-if value="{{ remedIsLesson }}" hint-placeholder-val="{{ true }}">
+              <div style="font-size:16px;font-weight:600;line-height:24px;color:#D9DDE8;margin-bottom:8px;">Lesson</div>
+              <h1 style="margin:0 0 20px;font-size:44px;line-height:56px;font-weight:700;color:#F6F7FB;">{{ remedTitle }}</h1>
+              <p style="margin:0 0 24px;font-size:16px;line-height:24px;font-weight:400;color:#FFFFFF;">{{ remedBody }}</p>
+              <div style="width:148.5px;height:147.5px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 2px #282E3E;overflow:hidden;">
+                <div style="width:100%;height:100%;background:url(assets/heart-cross-section.png) 0% 8% / 226% no-repeat;"></div>
+              </div>
+            </sc-if>
+
+            <!-- Step 2: concept breakdown -->
+            <sc-if value="{{ remedIsCheck }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0 0 20px;font-size:16px;line-height:24px;font-weight:400;color:#FFFFFF;">{{ remedBody }}</p>
+              <div style="width:148.5px;height:147.5px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 2px #282E3E;overflow:hidden;margin-bottom:24px;">
+                <div style="width:100%;height:100%;background:url(assets/heart-cross-section.png) 0% 8% / 226% no-repeat;"></div>
+              </div>
+              <div style="font-size:16px;font-weight:600;line-height:24px;color:#D9DDE8;margin-bottom:16px;">Concept breakdown</div>
+              <div style="border-radius:4px;box-shadow:inset 0 0 0 1px #282E3E;overflow:hidden;margin-bottom:24px;">
+                <sc-for list="{{ remedRows }}" as="r" hint-placeholder-count="4">
+                  <div style="display:flex;gap:12px;padding:14px 16px;box-shadow:inset 0 -1px 0 #282E3E;">
+                    <span style="flex:none;width:104px;font-size:14px;line-height:20px;font-weight:600;color:#F6F7FB;">{{ r.k }}</span>
+                    <span style="flex:1;font-size:14px;line-height:20px;font-weight:400;color:#D9DDE8;">{{ r.v }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="font-size:16px;font-weight:600;line-height:24px;color:#D9DDE8;margin-bottom:12px;">What's most helpful to you?</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <sc-for list="{{ remedChips }}" as="chip" hint-placeholder-count="2">
+                  <button onClick="{{ chip.onClick }}" style="{{ chip.css }}">{{ chip.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="position:relative;z-index:2;flex:none;padding:14px 24px calc(30px + env(safe-area-inset-bottom));">
+            <button onClick="{{ onRemedNext }}" style="{{ remedNextCss }}">{{ remedNextLabel }}</button>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;v2ConceptPill&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Version 1&quot;, &quot;label&quot;: &quot;Show concept pill&quot; },
+  &quot;v2DepthPill&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Version 1&quot;, &quot;label&quot;: &quot;Show depth pill&quot; }
+}">
+const CONCEPTS = {
+  chambers: { name: "Chambers", short: "4 chambers", bg: "var(--twilight-100)", fg: "var(--twilight-700)", dot: "var(--twilight-500)", bar: "var(--twilight-400)" },
+  valves:   { name: "Valves", short: "4 valves", bg: "var(--lilac-100)", fg: "var(--lilac-500)", dot: "var(--lilac-400)", bar: "var(--lilac-400)" },
+  vessels:  { name: "Great vessels", short: "aorta, venae cavae…", bg: "var(--sherbert-100)", fg: "var(--sherbert-500)", dot: "var(--sherbert-400)", bar: "var(--sherbert-400)" },
+};
+const DEPTHS = { 1: "Recall", 2: "Understand", 3: "Apply" };
+// depth-of-understanding colors, taken from the tri-ring visual
+const DEPTH_COLOR = { 1: "#4255FF", 2: "#FF983A", 3: "#009AA4" };
+// progress-visual variants for user testing — add one entry per new version
+const VARIANTS = [
+  { id: "v2", label: "Version 1" },
+  { id: "v3", label: "Version 2" },
+  { id: "v4", label: "Version 3" },
+];
+const TYPE_LABEL = { "mcq": "Multiple choice", "image-mcq": "Image · multiple choice", "occlusion": "Image occlusion", "fitb": "Fill in the blank", "written": "Written", "label": "Diagram labeling", "image-grid": "Image choice" };
+const CS = "assets/heart-cross-section.png";
+const R = { aorta: { l: 30, t: 4, w: 33, h: 30 }, lv: { l: 47, t: 55, w: 32, h: 31 }, mitral: { l: 41, t: 42, w: 21, h: 21 } };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.order = ["chambers", "valves", "vessels"];
+    this.state = { ...this.fresh(), variant: VARIANTS[0].id };
+  }
+
+  fresh() {
+    return {
+      screen: "setup",
+      concepts: {
+        chambers: { depth: 1, consec: 0, mastered: false, done: false, correct: 0, attempts: 0, reached: 1 },
+        valves:   { depth: 1, consec: 0, mastered: false, done: false, correct: 0, attempts: 0, reached: 1 },
+        vessels:  { depth: 1, consec: 0, mastered: false, done: false, correct: 0, attempts: 0, reached: 1 },
+      },
+      current: "chambers",
+      phase: "answering",       // answering | correct | wrong-light | wrong-remediate
+      selected: null,
+      textVal: "",
+      placed: {},
+      sel: null,
+      writtenRevealed: false,
+      writtenGraded: false,
+      showLight: false,
+      remed: { active: false, step: 0 },
+      remedChip: null,
+      levelUp: null,
+      showExplain: false,
+      showRings: false,
+      moduleCollapsed: { chambers: true, valves: true, vessels: true },
+      correctCount: 0,
+      wrongCount: 0,
+      answered: 0,
+      startedAt: Date.now(),
+      started: false,
+      lastCorrect: false,
+    };
+  }
+
+  bank() {
+    return {
+      chambers: {
+        1: { type: "label", image: CS, prompt: "Label the four chambers of the heart.", pins: [
+            { id: "ra", label: "Right atrium",    short: "R. atrium",    x: 20, y: 52 },
+            { id: "la", label: "Left atrium",     short: "L. atrium",    x: 72, y: 46 },
+            { id: "rv", label: "Right ventricle", short: "R. ventricle", x: 42, y: 70 },
+            { id: "lv", label: "Left ventricle",  short: "L. ventricle", x: 62, y: 70 },
+          ], explain: "The two upper chambers (atria) receive blood; the two lower ventricles pump it out. The heart is drawn facing you, so the right chambers sit on the left of the image." },
+        2: { type: "fitb", prompt: "The ___ ventricle has the thickest wall because it pumps blood to the entire body.", accept: ["left", "left ventricle"], answerText: "Left", explain: "The left ventricle works hardest, so its muscular wall is far thicker than the right ventricle's." },
+        3: { type: "written", prompt: "A patient's left ventricle is weakened after a heart attack. Explain how this affects blood delivery to the body.", model: "A weakened left ventricle contracts less forcefully, so it pushes less oxygenated blood into the aorta each beat (lower cardiac output). Tissues get less oxygen — causing fatigue and breathlessness — and blood can back up into the lungs.", explain: "Reduced pumping force → lower output → less oxygen to the body, plus backup into the lungs." },
+      },
+      valves: {
+        1: { type: "occlusion", image: CS, region: R.mitral, prompt: "A valve is hidden here. Which valve sits between the left atrium and left ventricle?", options: ["Mitral (bicuspid) valve", "Tricuspid valve", "Aortic valve", "Pulmonary valve"], answer: 0, revealLabel: "Mitral valve", explain: "The mitral (bicuspid) valve sits between the left atrium and left ventricle, stopping backflow when the ventricle contracts." },
+        2: { type: "mcq", prompt: "Which valve stops blood flowing back into the right ventricle after it's pumped toward the lungs?", options: ["Pulmonary valve", "Aortic valve", "Mitral valve", "Tricuspid valve"], answer: 0, explain: "The pulmonary valve guards the exit from the right ventricle into the pulmonary artery." },
+        3: { type: "fitb", prompt: "If the aortic valve leaks (regurgitation), blood flows backward into the left ___.", accept: ["ventricle", "left ventricle"], answerText: "Ventricle", explain: "A leaky aortic valve lets blood fall back from the aorta into the left ventricle, forcing it to work harder." },
+      },
+      vessels: {
+        1: { type: "image-grid", prompt: "Which is the aorta?", images: [
+            { pos: "31% 5%",  size: "215%" },
+            { pos: "12% 30%", size: "235%" },
+            { pos: "52% 72%", size: "205%" },
+            { pos: "20% 52%", size: "215%" },
+          ], answer: 0, pills: ["Arteries", "Veins"], contrast: "≠", explain: "The aorta is an artery — it carries oxygenated blood away from the left ventricle to the body. Veins carry blood back toward the heart." },
+        2: { type: "mcq", prompt: "Which vessel returns deoxygenated blood from the upper body to the right atrium?", options: ["Superior vena cava", "Aorta", "Pulmonary vein", "Pulmonary artery"], answer: 0, pills: ["Arteries", "Veins"], contrast: "≠", explain: "The superior vena cava is a vein: superior = upper, vena cava = vein = deoxygenated blood carrier. The aorta is an artery, which carries oxygenated blood." },
+        3: { type: "written", prompt: "Explain why the pulmonary artery is unusual compared with most other arteries.", model: "Most arteries carry oxygenated blood, but the pulmonary artery carries deoxygenated blood from the right ventricle to the lungs to pick up oxygen. \"Artery\" describes direction — away from the heart — not oxygen content.", explain: "Arteries are defined by carrying blood AWAY from the heart, not by oxygen. The pulmonary artery carries deoxygenated blood to the lungs." },
+      },
+    };
+  }
+
+  remedBank() {
+    return {
+      chambers: { title: "Heart chambers",
+        body: "The heart has four chambers — two atria that receive blood and two ventricles that pump it out. The left ventricle has the thickest wall because it pumps oxygenated blood to the entire body.",
+        rows: [
+          { k: "Right atrium", v: "Receives deoxygenated blood from the body" },
+          { k: "Right ventricle", v: "Pumps blood to the lungs" },
+          { k: "Left atrium", v: "Receives oxygenated blood from the lungs" },
+          { k: "Left ventricle", v: "Pumps oxygenated blood to the body" },
+        ] },
+      valves: { title: "Heart valves",
+        body: "Valves are one-way doors that stop blood flowing backward as the heart beats. The mitral valve sits between the left atrium and the left ventricle.",
+        rows: [
+          { k: "Tricuspid", v: "Right atrium → right ventricle" },
+          { k: "Pulmonary", v: "Right ventricle → pulmonary artery" },
+          { k: "Mitral", v: "Left atrium → left ventricle" },
+          { k: "Aortic", v: "Left ventricle → aorta" },
+        ] },
+      vessels: { title: "Great vessels",
+        body: "The great vessels carry blood in and out of the heart. ‘Artery’ means away from the heart — so the pulmonary artery carries deoxygenated blood to the lungs.",
+        rows: [
+          { k: "Aorta", v: "Heart → body (oxygenated)" },
+          { k: "Pulmonary artery", v: "Heart → lungs (deoxygenated)" },
+          { k: "Superior vena cava", v: "Upper body → right atrium" },
+          { k: "Inferior vena cava", v: "Lower body → right atrium" },
+        ] },
+    };
+  }
+
+  currentQ() {
+    const c = this.state.concepts[this.state.current];
+    return this.bank()[this.state.current][c.depth];
+  }
+
+  norm(s) { return (s || "").trim().toLowerCase().replace(/[.!?,]+$/, "").replace(/^the\s+/, ""); }
+
+  // ---- interactions ----
+  onStart = () => this.setState((s) => ({ screen: "question", started: true, startedAt: s.started ? s.startedAt : Date.now() }));
+  onExit = () => this.setState({ screen: "setup", showRings: false });
+  onRestart = () => this.setState({ ...this.fresh(), variant: VARIANTS[0].id });
+  onPickVariant = (id) => this.setState({ variant: id });
+  onToggleRings = () => this.setState((s) => ({ showRings: !s.showRings }));
+  onToggleModule = (k) => this.setState((s) => ({ moduleCollapsed: { ...s.moduleCollapsed, [k]: !s.moduleCollapsed[k] } }));
+  onSelect = (i) => {
+    if (this.state.phase !== "answering") return;
+    const q = this.currentQ();
+    this.setState({ selected: i });
+    // MCQ-style questions check immediately — no submit needed.
+    if (q && (q.type === "mcq" || q.type === "image-mcq" || q.type === "occlusion" || q.type === "image-grid")) {
+      this.resolve(i === q.answer);
+    }
+  };
+  onText = (e) => this.setState({ textVal: e.target.value });
+  onArm = (label) => { if (this.state.phase !== "answering") return; this.setState((s) => ({ sel: s.sel === label ? null : label })); };
+  onPlace = (pinId) => {
+    if (this.state.phase !== "answering") return;
+    const placed = { ...this.state.placed };
+    if (placed[pinId]) { delete placed[pinId]; this.setState({ placed, sel: null }); return; }
+    if (this.state.sel) {
+      for (const k in placed) if (placed[k] === this.state.sel) delete placed[k];
+      placed[pinId] = this.state.sel;
+      this.setState({ placed, sel: null });
+    }
+  };
+
+  onFooter = () => {
+    if (this.state.screen === "question" && this.state.phase === "answering") this.check();
+  };
+
+  check() {
+    const q = this.currentQ();
+    if (q.type === "written") {
+      if (!this.state.writtenRevealed) { this.setState({ writtenRevealed: true }); return; }
+      return; // graded via buttons
+    }
+    if (q.type === "label") {
+      if (!q.pins.every((p) => this.state.placed[p.id])) return;
+      this.resolve(q.pins.every((p) => this.state.placed[p.id] === p.label));
+      return;
+    }
+    let correct = false;
+    if (q.type === "fitb") correct = q.accept.map((a) => this.norm(a)).includes(this.norm(this.state.textVal));
+    else correct = this.state.selected === q.answer;
+    this.resolve(correct);
+  }
+
+  onGradeRight = () => this.resolve(true);
+  onGradeMiss = () => this.resolve(false);
+
+  resolve(correct) {
+    const cur = this.state.current;
+    const concepts = JSON.parse(JSON.stringify(this.state.concepts));
+    const c = concepts[cur];
+    c.attempts++;
+    let { correctCount, wrongCount, answered } = this.state;
+    answered++;
+    let phase;
+    if (correct) {
+      // Stats + primary bar update now, but the depth/mastery PROGRESSION is
+      // deferred to advance() so the question just answered stays on screen
+      // (bumping depth here would swap in the next question behind the feedback).
+      c.correct++; correctCount++;
+      phase = "correct";
+    } else {
+      c.consec++; wrongCount++;
+      phase = "wrong";
+    }
+    this.setState({ concepts, correctCount, wrongCount, answered, phase, showExplain: false, lastCorrect: correct });
+    // Correct feedback is temporary — auto-advance to the next question.
+    if (correct) {
+      clearTimeout(this.correctTimer);
+      this.correctTimer = setTimeout(() => this.advance(true), 1050);
+    }
+  }
+
+  onWhy = () => this.setState({ showExplain: true });
+  onCloseExplain = () => this.setState({ showExplain: false });
+  onContinue = () => {
+    // Repeated misses on the same concept trigger the deep review.
+    if (this.state.concepts[this.state.current].consec >= 2) {
+      this.setState({ remed: { active: true, step: 0 }, remedChip: null, showExplain: false });
+      return;
+    }
+    this.advance(false);
+  };
+
+  advance(wasCorrect) {
+    clearTimeout(this.correctTimer);
+    const concepts = JSON.parse(JSON.stringify(this.state.concepts));
+    const c = concepts[this.state.current];
+    c.consec = wasCorrect ? 0 : c.consec;
+    const prevReached = c.reached; const prevMastered = c.mastered;
+    // The question ladder always advances so the next question is served; the
+    // understanding LEVEL (and mastery) only rises on a correct answer.
+    if (c.depth >= 3) { if (wasCorrect) c.mastered = true; c.done = true; }
+    else { c.depth++; if (wasCorrect) c.reached = Math.max(c.reached, c.depth); }
+    // A concept "levels up" only when a correct answer raises its depth or masters it.
+    let levelUp = null;
+    if (wasCorrect && c.mastered && !prevMastered) levelUp = { concept: this.state.current, label: "Mastered", ring: 3, ts: Date.now() };
+    else if (wasCorrect && c.reached > prevReached) levelUp = { concept: this.state.current, label: DEPTHS[c.reached], ring: c.reached, ts: Date.now() };
+    if (levelUp) { clearTimeout(this.levelUpTimer); this.levelUpTimer = setTimeout(() => this.setState({ levelUp: null }), 2600); }
+    // Session ends when every question has been answered — not on mastery.
+    if (this.order.every((k) => concepts[k].done)) { this.setState({ concepts, levelUp, screen: "report", showExplain: false }); return; }
+    // Round-robin to the next concept that still has unanswered questions.
+    let next = this.state.current;
+    const start = this.order.indexOf(this.state.current);
+    for (let s = 1; s <= this.order.length; s++) {
+      const k = this.order[(start + s) % this.order.length];
+      if (!concepts[k].done) { next = k; break; }
+    }
+    this.setState({ concepts, levelUp, current: next, phase: "answering", selected: null, textVal: "", placed: {}, sel: null, writtenRevealed: false, writtenGraded: false, showExplain: false });
+  }
+
+  componentWillUnmount() { clearTimeout(this.correctTimer); clearTimeout(this.levelUpTimer); }
+
+  // ---- remediation ----
+  finishRemed() {
+    // After the deep review, reset the miss streak and continue forward
+    // through the remaining questions (don't restart the concept's ladder).
+    const concepts = JSON.parse(JSON.stringify(this.state.concepts));
+    concepts[this.state.current].consec = 0;
+    this.setState({ concepts, remed: { active: false, step: 0 }, remedChip: null }, () => this.advance(false));
+  }
+  onRemedSkip = () => this.finishRemed();
+  onRemedChip = (i) => this.setState({ remedChip: i });
+  onRemedNext = () => {
+    if (this.state.remed.step === 0) { this.setState({ remed: { active: true, step: 1 }, remedChip: null }); return; }
+    this.finishRemed();
+  };
+
+  // ---- style helpers ----
+  optBase() {
+    return "display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;text-align:left;box-sizing:border-box;padding:16px;border-radius:16px;border:2px solid var(--border-primary);background:var(--surface-base);font-family:var(--font-family);font-size:16px;font-weight:600;color:var(--text-primary);cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:var(--transition-base);";
+  }
+  pinWrap(x, y) { return "position:absolute;left:" + x + "%;top:" + y + "%;transform:translate(-50%,-50%);width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;"; }
+  pinDot(bg, border, color, size) { return "width:" + size + "px;height:" + size + "px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:" + bg + ";border:2px solid " + border + ";color:" + color + ";font-family:var(--font-family);font-weight:700;font-size:12px;box-shadow:var(--shadow-x-small);transition:var(--transition-base);"; }
+  pinTag(color, border) { return "position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:var(--surface-base);border:1.5px solid " + border + ";color:" + color + ";border-radius:200px;padding:1px 7px;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow-x-small);z-index:3;"; }
+  labelChip(sel) { return "display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:200px;border:2px solid " + (sel ? "var(--twilight-400)" : "var(--gray-400)") + ";background:" + (sel ? "var(--twilight-100)" : "var(--surface-base)") + ";color:" + (sel ? "var(--twilight-600)" : "var(--text-primary)") + ";font-family:var(--font-family);font-weight:600;font-size:13px;cursor:pointer;transition:var(--transition-base);"; }
+  buildOptions(q, selected, answered, answerIdx, onClick) {
+    const base = this.optBase();
+    const noMark = "width:0;overflow:hidden;opacity:0;";
+    return q.options.map((label, i) => {
+      let css = base, mark = "", markCss = noMark;
+      if (!answered) {
+        // Option types auto-check on tap, so we never show a pre-answer
+        // "selected" outline — that would flash a colored border and hint
+        // the answer before feedback. Keep every option neutral until answered.
+      } else if (i === answerIdx) {
+        // correct answer: SOLID green when the student picked it (frame 19),
+        // DASHED green when revealed after a wrong pick (frame 18).
+        const gotIt = selected === answerIdx;
+        css = base + "border:2px " + (gotIt ? "solid" : "dashed") + " var(--mint-600);background:var(--surface-base);color:var(--text-primary);cursor:default;";
+        mark = "✓"; markCss = "flex:none;width:24px;display:flex;align-items:center;justify-content:center;color:var(--mint-600);font-size:18px;font-weight:700;";
+      } else if (i === selected) {
+        // the wrong pick — amber outline + left X (screen 6)
+        css = base + "border-color:var(--sherbert-400);background:var(--surface-base);color:var(--text-primary);cursor:default;";
+        mark = "✕"; markCss = "flex:none;width:24px;display:flex;align-items:center;justify-content:center;color:var(--sherbert-500);font-size:18px;font-weight:700;";
+      } else {
+        css = base + "color:var(--text-secondary);cursor:default;";
+      }
+      return { label, css, mark, markCss, onClick: answered ? (() => {}) : (() => onClick(i)) };
+    });
+  }
+
+  renderVals() {
+    const st = this.state;
+    const concepts = st.concepts;
+    const meta = CONCEPTS[st.current];
+    const cData = concepts[st.current];
+    const q = st.screen === "question" ? this.currentQ() : null;
+    const answered = st.phase !== "answering";
+
+    // progress
+    const masteredCount = this.order.filter((k) => concepts[k].mastered).length;
+    let pts = 0; this.order.forEach((k) => { const c = concepts[k]; pts += c.mastered ? 3 : (c.depth - 1); });
+    const masteryPct = Math.round((pts / 9) * 100);
+    const primaryPct = Math.min(100, Math.round((st.correctCount / 9) * 100));
+    const masteryDots = this.order.map((k) => {
+      const c = concepts[k]; const m = CONCEPTS[k];
+      const color = c.mastered ? m.dot : DEPTH_COLOR[Math.min(3, c.reached || 1)];
+      const css = "width:9px;height:9px;border-radius:50%;transition:var(--transition-base);background:" + color + ";";
+      return { css };
+    });
+
+    const lu = st.levelUp;
+    const luColor = lu ? (lu.label === "Mastered" ? "#009AA4" : DEPTH_COLOR[lu.ring]) : "";
+
+    const qaBg = st.phase === "correct" ? "var(--mint-600)" : st.phase === "wrong" ? "var(--sherbert-500)" : "var(--twilight-500)";
+    const qaTrack = st.phase === "correct" ? "var(--mint-500)" : st.phase === "wrong" ? "var(--sherbert-400)" : "var(--twilight-400)";
+    const qaFrac = Math.min(1, st.correctCount / 9);
+
+    const vals = {
+      isSetup: st.screen === "setup",
+      isQuestion: st.screen === "question",
+      isReport: st.screen === "report",
+      inSession: st.screen === "question",
+      onStart: this.onStart, onExit: this.onExit, onRestart: this.onRestart,
+      primaryPct, masteryPct,
+      primaryLabel: st.correctCount + " / 9 cleared",
+      masteryLabel: masteredCount + " / 3 mastered",
+      masteryDots,
+      showLevelUpV1: !!lu && st.screen === "question" && (st.variant || "v1") === "v1",
+      showLevelUpV2: !!lu && st.screen === "question" && st.variant === "v2",
+      levelUpConcept: lu ? CONCEPTS[lu.concept].name : "",
+      levelUpLevel: lu ? lu.label : "",
+      levelUpSubCss: "font-size:11px;font-weight:700;margin-top:2px;color:" + luColor + ";",
+      levelUpRing1: (lu && lu.ring >= 1) ? "#4255FF" : "#EDEFF4",
+      levelUpRing2: (lu && lu.ring >= 2) ? "#FF983A" : "#EDEFF4",
+      levelUpRing3: (lu && lu.ring >= 3) ? "#009AA4" : "#EDEFF4",
+      qaCount: st.correctCount,
+      qaFillCss: "position:absolute;left:0;top:8px;height:16px;border-radius:200px;background:" + qaTrack + ";transition:width 0.45s var(--ease-persist),background 0.3s;width:calc((100% - 84px) * " + qaFrac + " + 16px);",
+      qaBadgeCss: "position:absolute;top:0;height:32px;min-width:32px;padding:4px 8px;box-sizing:border-box;border-radius:200px;display:flex;align-items:center;justify-content:center;background:" + qaBg + ";color:#fff;font-size:16px;font-weight:700;line-height:24px;transition:left 0.45s var(--ease-persist),background 0.3s;left:calc((100% - 84px) * " + qaFrac + ");",
+      conceptList: this.order.map((k) => ({ name: CONCEPTS[k].name, sub: CONCEPTS[k].short, dotCss: "flex:none;width:12px;height:12px;border-radius:50%;background:" + (concepts[k].mastered ? CONCEPTS[k].dot : DEPTH_COLOR[Math.min(3, concepts[k].reached || 1)]) + ";" })),
+    };
+
+    // ---- progress variant switching (user testing) ----
+    const variant = st.variant || "v1";
+    vals.variantTabs = VARIANTS.map((v) => ({
+      label: v.label,
+      onClick: () => this.onPickVariant(v.id),
+      css: "border:none;cursor:pointer;font-family:var(--font-family);font-size:13px;font-weight:700;padding:7px 15px;border-radius:200px;transition:var(--transition-base);" +
+        (v.id === variant
+          ? "background:var(--surface-base);color:var(--text-primary);box-shadow:0 1px 3px rgba(40,46,62,0.16);"
+          : "background:transparent;color:var(--text-secondary);"),
+    }));
+    vals.barIsV1 = variant === "v1" || variant === "v4";
+    vals.barIsV2 = variant === "v2";
+    vals.ringsIsV1 = variant === "v1";
+    vals.ringsIsV2 = variant === "v2";
+    vals.isV3 = variant === "v3";
+    vals.isSetupNormal = st.screen === "setup";
+    vals.reportModules = variant === "v4";
+    vals.reportRowsShown = variant !== "v4";
+    vals.startPlainConcepts = variant !== "v4";
+    vals.startModules = variant === "v4";
+    const modCirc = 2 * Math.PI * 84;
+    vals.conceptModules = this.order.map((k) => {
+      const c = concepts[k], m = CONCEPTS[k];
+      const prog = c.mastered ? 3 : (c.depth - 1);
+      const pct = Math.round((prog / 3) * 100);
+      const open = !st.moduleCollapsed[k];
+      const rows = [1, 2, 3].map((d, i) => {
+        const done = d <= prog;
+        return {
+          title: DEPTHS[d],
+          pctLabel: (done ? 100 : 0) + "%",
+          pillCss: "display:inline-flex;align-items:center;justify-content:center;height:20px;padding:2px 10px;border-radius:200px;font-size:12px;font-weight:600;color:rgb(246,247,251);background:" + (done ? "rgb(26,29,40)" : "rgb(147,155,180)") + ";",
+          showDivider: i < 2,
+        };
+      });
+      return {
+        name: m.name,
+        pctLabel: pct + "%",
+        ringColor: prog > 0 ? "var(--mint-500)" : "#C7C9D1",
+        circ: modCirc,
+        offset: modCirc * (1 - pct / 100),
+        open,
+        caretCss: "flex:none;transition:transform 0.2s var(--ease-persist);transform:rotate(" + (open ? "180deg" : "0deg") + ");",
+        onToggle: () => this.onToggleModule(k),
+        rows,
+      };
+    });
+    const _circ = 2 * Math.PI * 84;
+    vals.pctRings = this.order.map((k) => {
+      const c = concepts[k], m = CONCEPTS[k];
+      const prog = c.mastered ? 3 : (c.depth - 1);
+      const pct = Math.round((prog / 3) * 100);
+      const reached = c.mastered ? 3 : Math.min(3, c.reached || 1);
+      return { name: m.name, pctLabel: pct + "%", color: c.mastered ? "#009AA4" : DEPTH_COLOR[reached], circ: _circ, offset: _circ * (1 - pct / 100) };
+    });
+    vals.startOneBox = variant === "v3";
+    vals.startThreeBoxes = variant !== "v3" && variant !== "v4";
+    vals.startCta = st.started ? "Resume" : "Start studying";
+    vals.onToggleRings = this.onToggleRings;
+    vals.showRingsV1 = st.showRings && st.screen === "question" && variant === "v1";
+    vals.showRingsV2 = st.showRings && st.screen === "question" && variant === "v2";
+    vals.ringsCaretCss = "flex:none;transition:transform 0.2s var(--ease-persist);transform:rotate(" + (st.showRings ? "180deg" : "0deg") + ");";
+    vals.ringConcepts = this.order.map((k) => {
+      const c = concepts[k], m = CONCEPTS[k];
+      const reached = c.mastered ? 3 : Math.min(3, c.reached || 1);
+      return {
+        name: m.name,
+        ring1: reached >= 1 ? "#4255FF" : "#EDEFF4",
+        ring2: reached >= 2 ? "#FF983A" : "#EDEFF4",
+        ring3: reached >= 3 ? "#009AA4" : "#EDEFF4",
+        status: c.mastered ? "Mastered" : ("Reached " + DEPTHS[reached]),
+        statusCss: "font-size:12px;font-weight:600;margin-top:2px;color:" + (c.mastered ? "#009AA4" : DEPTH_COLOR[reached]) + ";",
+      };
+    });
+
+    // ---- question ----
+    if (q) {
+      vals.qConceptName = meta.name;
+      const gWrong = st.phase === "wrong";
+      vals.gridInstr = gWrong ? "No sweat, you're still learning!" : "Choose an answer";
+      vals.gridInstrCss = "font-size:14px;line-height:20px;font-weight:" + (gWrong ? "700" : "600") + ";color:" + (gWrong ? "var(--sherbert-500)" : "var(--text-secondary)") + ";margin-bottom:16px;";
+      const isV2 = variant === "v2";
+      const noPills = variant === "v4";
+      vals.showConceptPill = noPills ? false : (!isV2 || (this.props.v2ConceptPill ?? false));
+      vals.showDepthPill = noPills ? false : (!isV2 || (this.props.v2DepthPill ?? false));
+      vals.showQPills = vals.showConceptPill || vals.showDepthPill;
+      vals.qConceptCss = "display:inline-flex;align-items:center;height:24px;padding:0 12px;border-radius:200px;font-size:12px;font-weight:700;background:" + meta.bg + ";color:" + meta.fg + ";";
+      vals.qDepthLabel = "Depth " + cData.depth + " · " + DEPTHS[cData.depth];
+      vals.qTypeLabel = TYPE_LABEL[q.type];
+      vals.qPrompt = q.prompt;
+      vals.isImageQ = q.type === "image-mcq" || q.type === "occlusion";
+      vals.hasOptions = q.type === "mcq" || q.type === "image-mcq" || q.type === "occlusion";
+      vals.isFITB = q.type === "fitb";
+      vals.isWritten = q.type === "written";
+      vals.isLabel = q.type === "label";
+      vals.isImageGrid = q.type === "image-grid";
+      vals.textVal = st.textVal;
+      vals.onText = this.onText;
+      vals.qModel = q.model || "";
+      vals.writtenRevealed = st.writtenRevealed;
+      vals.writtenNeedsGrade = st.writtenRevealed && st.phase === "answering";
+      vals.writtenWrong = q.type === "written" && st.phase === "wrong";
+      vals.onGradeRight = this.onGradeRight; vals.onGradeMiss = this.onGradeMiss;
+
+      // image overlay
+      if (vals.isImageQ) {
+        vals.qImage = q.image;
+        const r = q.region;
+        const pos = "position:absolute;left:" + r.l + "%;top:" + r.t + "%;width:" + r.w + "%;height:" + r.h + "%;box-sizing:border-box;border-radius:10px;transition:var(--transition-base);display:flex;align-items:center;justify-content:center;";
+        if (q.type === "occlusion") {
+          if (!answered) { vals.qOverlayCss = pos + "background:var(--gray-700);border:2px solid var(--gray-800);color:#fff;font-size:22px;font-weight:800;"; vals.qOverlayGlyph = "?"; }
+          else { vals.qOverlayCss = pos + "background:rgba(66,85,255,0.22);border:2.5px solid var(--twilight-500);"; vals.qOverlayGlyph = ""; }
+          vals.showQLabel = answered;
+          vals.qLabelText = q.revealLabel || "";
+        } else {
+          // image-mcq spotlight
+          vals.qOverlayCss = pos + "border:3px solid var(--twilight-500);box-shadow:0 0 0 2000px var(--scrim-200);";
+          vals.qOverlayGlyph = "";
+          vals.showQLabel = false; vals.qLabelText = "";
+        }
+        vals.qLabelCss = "position:absolute;left:" + r.l + "%;top:" + r.t + "%;transform:translateY(-115%);background:var(--twilight-500);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:200px;white-space:nowrap;";
+      }
+
+      // diagram labeling (tap & place)
+      if (vals.isLabel) {
+        const shortMap = {};
+        q.pins.forEach((p) => { shortMap[p.label] = p.short; });
+        vals.labelPins = q.pins.map((p, i) => {
+          const placedLabel = st.placed[p.id];
+          let dot, ring = "display:none;", hasTag = false, tagText = "", tag = "", glyph = String(i + 1);
+          if (answered && placedLabel) {
+            const ok = placedLabel === p.label;
+            dot = this.pinDot(ok ? "var(--mint-500)" : "var(--cherry-500)", ok ? "var(--mint-600)" : "var(--cherry-500)", "#fff", 26);
+            glyph = ok ? "✓" : "!";
+            hasTag = true; tagText = shortMap[placedLabel];
+            tag = this.pinTag(ok ? "var(--mint-600)" : "var(--cherry-500)", ok ? "var(--mint-500)" : "var(--cherry-500)");
+          } else if (placedLabel) {
+            dot = this.pinDot("var(--twilight-500)", "var(--twilight-600)", "#fff", 26);
+            hasTag = true; tagText = shortMap[placedLabel];
+            tag = this.pinTag("var(--twilight-600)", "var(--twilight-400)");
+          } else if (!answered && st.sel) {
+            dot = this.pinDot("var(--twilight-500)", "var(--twilight-600)", "#fff", 30) + "animation:alpArmed 1s ease-in-out infinite;";
+            ring = "position:absolute;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--twilight-400);animation:alpPing 1.3s ease-out infinite;";
+          } else {
+            dot = this.pinDot("var(--surface-base)", "var(--twilight-500)", "var(--twilight-600)", 24);
+          }
+          return { id: p.id, wrap: this.pinWrap(p.x, p.y), dot, ring, hasTag, tagText, tag, glyph, onClick: answered ? (() => {}) : (() => this.onPlace(p.id)) };
+        });
+        const placedVals = Object.values(st.placed);
+        vals.labelBank = q.pins.map((p) => p.label).filter((l) => !placedVals.includes(l)).map((l) => ({ label: l, css: this.labelChip(st.sel === l), onClick: answered ? (() => {}) : (() => this.onArm(l)) }));
+        vals.labelArmed = !answered && !!st.sel;
+        vals.labelArmLabel = st.sel || "";
+        vals.labelBankEmpty = vals.labelBank.length === 0 && !answered;
+      }
+
+      // image-answer MCQ (2×2 grid of cropped images)
+      if (vals.isImageGrid) {
+        vals.gridOptions = q.images.map((im, i) => {
+          const cardBase = "position:relative;width:100%;aspect-ratio:1 / 1;box-sizing:border-box;padding:8px;border-radius:8px;background:var(--surface-base);border:2px solid var(--border-primary);cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:var(--transition-base);";
+          let css = cardBase, hasBadge = false, badge = "", badgeCss = "";
+          if (answered) {
+            if (i === q.answer) {
+              const gotIt = st.selected === q.answer;
+              css = cardBase.replace("border:2px solid var(--border-primary);", "border:3px " + (gotIt ? "solid" : "dashed") + " var(--mint-600);");
+              hasBadge = true; badge = "✓"; badgeCss = "position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--mint-600);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;box-shadow:var(--shadow-small);";
+            } else if (i === st.selected) {
+              css = cardBase.replace("border:2px solid var(--border-primary);", "border:3px solid var(--sherbert-400);");
+              hasBadge = true; badge = "✕"; badgeCss = "position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--sherbert-500);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;box-shadow:var(--shadow-small);";
+            } else {
+              css = cardBase + "opacity:0.5;cursor:default;";
+            }
+          }
+          const imgCss = "width:100%;height:100%;border-radius:4px;background-image:url(" + CS + ");background-repeat:no-repeat;background-position:" + im.pos + ";background-size:" + im.size + ";";
+          return { css, imgCss, hasBadge, badge, badgeCss, onClick: answered ? (() => {}) : (() => this.onSelect(i)) };
+        });
+      }
+
+      if (vals.hasOptions) vals.options = this.buildOptions(q, st.selected, answered, q.answer, this.onSelect);
+
+      vals.fitbCss = "width:100%;box-sizing:border-box;height:56px;padding:0 16px;border-radius:12px;border:2px solid " + (answered ? (st.lastCorrect ? "var(--mint-600)" : "var(--cherry-500)") : "var(--border-primary)") + ";background:var(--input-bg);font-family:var(--font-family);font-size:16px;font-weight:600;color:var(--text-primary);outline:none;";
+      vals.writtenCss = "width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:2px solid var(--border-primary);background:var(--input-bg);font-family:var(--font-family);font-size:15px;line-height:22px;font-weight:500;color:var(--text-primary);outline:none;resize:none;";
+
+      // phase flags
+      vals.isAnswering = st.phase === "answering";
+      vals.isCorrect = st.phase === "correct";
+      vals.isWrong = st.phase === "wrong";
+      vals.remedPending = st.phase === "wrong" && concepts[st.current].consec >= 2;
+      vals.notRemedPending = st.phase === "wrong" && concepts[st.current].consec < 2;
+      vals.remedNoticeTitle = "Don't worry, " + meta.name.toLowerCase() + " is confusing for a ton of students too.";
+      vals.remedNoticeBody = "You've missed this a couple of times, so let's build up your grasp of " + meta.name.toLowerCase() + " before you continue with the scheduled session.";
+
+      // Check button (answering only)
+      let showCheck = st.phase === "answering", disabled = false;
+      if (q.type === "written") { if (st.writtenRevealed) showCheck = false; else disabled = !st.textVal.trim(); }
+      else if (q.type === "fitb") disabled = !st.textVal.trim();
+      else if (q.type === "label") disabled = !q.pins.every((p) => st.placed[p.id]);
+      else showCheck = false; // mcq / image-mcq / occlusion auto-check on select
+      vals.showCheck = showCheck;
+      // footer visible while answering (Check) or after a wrong answer (Why? / Continue); hidden on correct (auto-advance)
+      vals.showFooter = showCheck || st.phase === "wrong";
+      vals.footerDisabled = disabled;
+      vals.onFooter = this.onFooter;
+      vals.footerCss = "width:100%;height:56px;border:none;border-radius:200px;font-family:var(--font-family);font-size:16px;font-weight:600;transition:var(--transition-base);cursor:" + (disabled ? "default" : "pointer") + ";background:" + (disabled ? "var(--interactive-bg-primary-disabled)" : "var(--interactive-bg-primary)") + ";color:" + (disabled ? "var(--interactive-fg-primary-disabled)" : "var(--interactive-fg-primary)") + ";";
+      vals.onWhy = this.onWhy;
+      vals.onContinue = this.onContinue;
+
+      // explanation card (screen 7) — only reachable after a wrong answer
+      const pills = q.pills || [meta.name];
+      vals.showExplain = st.showExplain;
+      vals.explainPill1 = pills[0];
+      vals.explainPill2 = pills[1] || "";
+      vals.hasPill2 = pills.length > 1;
+      vals.explainContrast = q.contrast || "";
+      vals.hasContrast = !!(pills.length === 2 && q.contrast);
+      vals.onCloseExplain = this.onCloseExplain;
+      vals.explainBody = q.explain;
+    }
+
+    // ---- remediation ----
+    vals.remedActive = st.remed.active;
+    if (st.remed.active) {
+      const rq = this.remedBank()[st.current];
+      vals.remedTitle = rq.title;
+      vals.remedIsLesson = st.remed.step === 0;
+      vals.remedIsCheck = st.remed.step === 1;
+      vals.remedBody = rq.body;
+      vals.remedRows = rq.rows;
+      const chipLabels = ["Add more practice questions about this topic", "I want to ask a question"];
+      const chipBase = "box-sizing:border-box;height:40px;padding:0 16px;border-radius:200px;font-family:var(--font-family);font-size:14px;font-weight:600;line-height:20px;cursor:pointer;transition:var(--transition-base);border:1px solid transparent;";
+      vals.remedChips = chipLabels.map((label, i) => ({
+        label,
+        onClick: () => this.onRemedChip(i),
+        css: chipBase + (st.remedChip === i
+          ? "background:#4255FF;color:#fff;"
+          : "background:#2E3856;color:#F6F7FB;"),
+      }));
+      vals.remedNextLabel = st.remed.step === 0 ? "Next" : "Back to practice";
+      vals.onRemedNext = this.onRemedNext;
+      vals.remedNextCss = "width:100%;height:56px;border:none;border-radius:200px;font-family:var(--font-family);font-size:16px;font-weight:600;cursor:pointer;background:#4255FF;color:#fff;transition:var(--transition-base);";
+    }
+
+    // ---- report ----
+    if (st.screen === "report") {
+      const allM = this.order.every((k) => concepts[k].mastered);
+      vals.reportEmoji = allM ? "🎉" : "💪";
+      vals.reportBadgeBg = allM ? "var(--mint-100)" : "var(--twilight-100)";
+      vals.reportTitle = allM ? "Heart anatomy mastered!" : "Gaps & Strengths";
+      vals.reportSubtitle = allM ? "You reached the top depth on every concept." : "Progress report";
+      const strongK = this.order.filter((k) => concepts[k].mastered);
+      const weakK = this.order.filter((k) => !concepts[k].mastered);
+      const joinNames = (arr) => arr.length <= 1 ? (arr[0] || "") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
+      const sN = joinNames(strongK.map((k) => CONCEPTS[k].name.toLowerCase()));
+      const wN = joinNames(weakK.map((k) => CONCEPTS[k].name.toLowerCase()));
+      if (strongK.length && weakK.length) {
+        vals.reportSummaryTitle = "You strengthened " + sN + ", but are shaky on " + wN + ".";
+        vals.reportSummaryBody = "Great work mastering " + sN + ". " + (weakK.length > 1 ? "They" : "It") + " still " + (weakK.length > 1 ? "trip" : "trips") + " you up on " + wN + " — make that the focus of your next session to close the gap.";
+      } else if (strongK.length && !weakK.length) {
+        vals.reportSummaryTitle = "You mastered every concept this session.";
+        vals.reportSummaryBody = "Strong recall, understanding, and application across " + sN + ". Come back for a spaced-repetition check to keep it locked in.";
+      } else {
+        vals.reportSummaryTitle = "A tough session — but that's how learning sticks.";
+        vals.reportSummaryBody = "You haven't locked in " + wN + " yet. Start a focus lesson on the trickiest ideas, then run the session again.";
+      }
+      vals.statMastered = masteredCount + "/3";
+      vals.statAccuracy = st.answered ? Math.round((st.correctCount / st.answered) * 100) + "%" : "—";
+      const secs = Math.max(1, Math.round((Date.now() - st.startedAt) / 1000));
+      vals.statTime = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+      vals.reportRows = this.order.map((k) => {
+        const c = concepts[k]; const m = CONCEPTS[k];
+        const reached = c.mastered ? 3 : c.reached;
+        const barPct = c.mastered ? 100 : Math.round(((reached - 1) / 2) * 100);
+        return {
+          name: m.name,
+          dotCss: "flex:none;width:12px;height:12px;border-radius:50%;background:" + (c.mastered ? m.dot : DEPTH_COLOR[Math.min(3, c.reached || 1)]) + ";",
+          status: c.mastered ? "Mastered" : "In progress",
+          statusCss: "font-size:12px;font-weight:700;padding:3px 10px;border-radius:200px;" + (c.mastered ? "background:var(--mint-200);color:var(--mint-600);" : "background:var(--gray-300);color:var(--text-secondary);"),
+          barCss: "height:100%;border-radius:200px;transition:width 0.5s var(--ease-persist);width:" + barPct + "%;background:" + (c.mastered ? "var(--mint-500)" : m.bar) + ";",
+          depthReached: DEPTHS[reached],
+          correct: c.correct, attempts: c.attempts,
+        };
+      });
+    }
+
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

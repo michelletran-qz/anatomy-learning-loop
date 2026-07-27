@@ -1,0 +1,349 @@
+/* Assembly — color tokens
+   Source: quizlet-design-tokens tokens/variables.json (ref-color + sys-*)
+   Light values on :root; dark theme re-maps semantic tokens under [data-theme="dark"]. */
+
+:root {
+  /* ── ref: gray ───────────────────────────── */
+  --gray-100-none: #FFFFFF00;
+  --gray-100: #FFFFFF;
+  --gray-200: #F6F7FB;
+  --gray-300: #EDEFF4;
+  --gray-400: #D9DDE8;
+  --gray-500: #939BB4;
+  --gray-600: #586380;
+  --gray-700: #2E3856;
+  --gray-800: #282E3E;
+  --gray-900: #1A1D28;
+  --gray-exception-100-a8: #FFFFFF14;
+  --gray-exception-100-a32: #FFFFFF52;
+  --gray-exception-500-a24: #939BB43D;
+  --gray-exception-600-a0: #58638000;
+  --gray-exception-600-a8: #58638014;
+  --gray-exception-600-a12: #5863801F;
+  --gray-exception-750: #202040;
+
+  /* ── ref: twilight (brand blue) ──────────── */
+  --twilight-100: #EDEFFF;
+  --twilight-200: #DBDFFF;
+  --twilight-300: #A8B1FF;
+  --twilight-400: #7583FF;
+  --twilight-500: #4255FF;
+  --twilight-600: #423ED8;
+  --twilight-700: #1F1C8B;
+  --twilight-800: #14125C;
+  --twilight-900: #0A092D;
+  --twilight-900-none: #0A092D00;
+
+  /* ── ref: accents ────────────────────────── */
+  --sunset-100: #FFF9E3;
+  --sunset-200: #FFEDAB;
+  --sunset-300: #FFDC62;
+  --sunset-400: #FFCD1F;
+  --sunset-500: #997700;
+  --mint-100: #E6FCF4;
+  --mint-200: #C7F7E6;
+  --mint-300: #98F1D1;
+  --mint-400: #59E8B5;
+  --mint-500: #18AE79;
+  --mint-600: #12815A;
+  --lilac-100: #FCF0FF;
+  --lilac-200: #F7D9FF;
+  --lilac-300: #EEAAFF;
+  --lilac-400: #E372FF;
+  --lilac-500: #9900BE;
+  --skyblue-100: #EAF9FF;
+  --skyblue-200: #CBF1FF;
+  --skyblue-300: #98E3FF;
+  --skyblue-400: #51CFFF;
+  --skyblue-500: #008EC4;
+  --lemon-100: #FDFFE9;
+  --lemon-200: #FAFFBB;
+  --lemon-300: #F5FF7D;
+  --lemon-400: #EBFF03;
+  --lemon-500: #D4E603;
+  --sherbert-100: #FFF6EF;
+  --sherbert-200: #FFE8D8;
+  --sherbert-300: #FFC38C;
+  --sherbert-400: #FF983A;
+  --sherbert-500: #CC4E00;
+  --cherry-300: #FF7873;
+  --cherry-400: #DA4543;
+  --cherry-500: #B00020;
+
+  /* ── ref: scrims & one-offs ──────────────── */
+  --scrim-100: #0A092D14;
+  --scrim-200: #01011029;
+  --scrim-300: #0101108F;
+  --other-cucumber: #D9FFCC;
+  --other-dandelion: #ECE381;
+  --other-grape-400: #A157E9;
+  --other-grape-500: #A533FF;
+  --other-grape-600: #932EE8;
+  --other-jam: #D326D7;
+  --other-magenta-400: #F442A0;
+  --other-magenta-500: #D62381;
+  --other-navy: #002C6D;
+  --other-pale-ice: #CCF9FF;
+  --other-periwinkle: #A0C4FA;
+  --other-plum: #5E0F5B;
+  --other-ruby: #F6406C;
+  --other-rosewater: #FDD2CA;
+  --other-sea-green: #009AA4;
+  --other-sea-spray: #D3F0EB;
+  --other-shadow: #282E3E1A;
+  --other-none: #00000000;
+
+  /* ── sys: surface ────────────────────────── */
+  --surface-base: var(--gray-100);
+  --surface-base-none: var(--gray-100-none);
+  --surface-raised: var(--gray-100);
+  --surface-raised-transparent: var(--gray-100);
+  --surface-inverse: var(--gray-900);
+  --surface-status-upgrade: var(--sunset-400);
+
+  /* ── sys: overlay ────────────────────────── */
+  --overlay-primary: var(--scrim-300);
+  --overlay-secondary: var(--scrim-200);
+
+  /* ── sys: text ───────────────────────────── */
+  --text-primary: var(--gray-800);
+  --text-secondary: var(--gray-600);
+  --text-inverse: var(--gray-200);
+  --text-highlight: var(--twilight-500);
+  --text-success: var(--mint-600);
+  --text-warning: var(--sherbert-500);
+  --text-error: var(--cherry-500);
+
+  /* ── sys: border ─────────────────────────── */
+  --border-primary: var(--gray-300);
+  --border-transparent: var(--gray-100-none);
+  --border-success: var(--mint-600);
+  --border-warning: var(--sherbert-400);
+  --border-error: var(--cherry-500);
+
+  /* ── sys: interactive bg ─────────────────── */
+  --interactive-bg-primary: var(--twilight-500);
+  --interactive-bg-primary-hover: var(--twilight-600);
+  --interactive-bg-primary-press: var(--twilight-700);
+  --interactive-bg-primary-disabled: var(--gray-200);
+  --interactive-bg-secondary: var(--twilight-100);
+  --interactive-bg-secondary-hover: var(--twilight-200);
+  --interactive-bg-secondary-press: var(--twilight-300);
+  --interactive-bg-secondary-disabled: var(--gray-200);
+  --interactive-bg-tertiary: var(--gray-200);
+  --interactive-bg-tertiary-hover: var(--gray-300);
+  --interactive-bg-tertiary-press: var(--gray-400);
+  --interactive-bg-tertiary-disabled: var(--gray-200);
+  --interactive-bg-upgrade: var(--sunset-400);
+  --interactive-bg-upgrade-hover: var(--sunset-300);
+  --interactive-bg-upgrade-press: var(--sunset-200);
+  --interactive-bg-danger: var(--cherry-500);
+  --interactive-bg-danger-hover: var(--cherry-400);
+  --interactive-bg-danger-press: var(--cherry-300);
+
+  /* ── sys: interactive fg ─────────────────── */
+  --interactive-fg-primary: var(--gray-100);
+  --interactive-fg-primary-disabled: var(--gray-400);
+  --interactive-fg-secondary: var(--twilight-500);
+  --interactive-fg-secondary-hover: var(--twilight-600);
+  --interactive-fg-secondary-press: var(--twilight-700);
+  --interactive-fg-tertiary: var(--gray-600);
+  --interactive-fg-upgrade: var(--gray-800);
+  --interactive-fg-danger: var(--gray-100);
+  --interactive-fg-disabled: var(--gray-400);
+
+  /* ── sys: interactive text (links / text buttons) ── */
+  --interactive-text-fg: var(--twilight-500);
+  --interactive-text-fg-hover: var(--twilight-600);
+  --interactive-text-fg-press: var(--twilight-700);
+  --interactive-text-fg-visited: var(--twilight-400);
+  --interactive-text-bg-hover: var(--twilight-100);
+  --interactive-text-bg-press: var(--twilight-200);
+  --interactive-text-fg-secondary: var(--gray-600);
+  --interactive-text-fg-secondary-hover: var(--gray-700);
+  --interactive-text-fg-danger: var(--cherry-500);
+
+  /* ── sys: interactive border ─────────────── */
+  --interactive-border: var(--gray-600);
+  --interactive-border-focus: var(--twilight-200);
+  --interactive-border-selected: var(--twilight-400);
+  --interactive-border-disabled: var(--gray-400);
+
+  /* ── sys: selectable (chips, options, cards) ── */
+  --selectable-bg: var(--interactive-bg-tertiary);
+  --selectable-bg-hover: var(--interactive-bg-tertiary-hover);
+  --selectable-fg: var(--interactive-fg-tertiary);
+  --selectable-selected-bg: var(--twilight-100);
+  --selectable-selected-bg-hover: var(--twilight-200);
+  --selectable-selected-fg: var(--twilight-500);
+  --selectable-selected-border: var(--twilight-400);
+  --selectable-border-focus: var(--twilight-300);
+
+  /* ── comp: shared component tokens ───────── */
+  --input-bg: var(--gray-200);
+  --input-placeholder: var(--gray-500);
+  --input-text-disabled: var(--gray-400);
+  --input-border-focus: var(--twilight-300);
+
+  --list-item-bg-hover: var(--gray-200);
+  --list-item-bg-press: var(--gray-400);
+
+  --shimmer-bg: var(--gray-exception-600-a8);
+  --shimmer-gradient-edge: var(--gray-exception-600-a0);
+  --shimmer-gradient-center: var(--gray-exception-600-a12);
+
+  --pill-metadata-bg: var(--gray-900);
+  --pill-metadata-fg: var(--gray-200);
+  --pill-metadata-secondary-bg: var(--twilight-100);
+  --pill-metadata-secondary-fg: var(--gray-700);
+  --pill-callout-bg: var(--skyblue-400);
+  --pill-callout-fg: var(--gray-700);
+  --pill-subtle-bg: var(--gray-400);
+  --pill-subtle-fg: var(--gray-700);
+  --pill-upgrade-bg: var(--sunset-400);
+  --pill-upgrade-fg: var(--gray-700);
+  --pill-verified-bg: var(--mint-200);
+  --pill-verified-fg: var(--gray-700);
+
+  --page-indicator-active: var(--twilight-600);
+  --page-indicator-inactive: #58638029;
+
+  --progress-empty: var(--gray-exception-500-a24);
+  --progress-primary: var(--twilight-400);
+  --progress-secondary: var(--skyblue-400);
+  --progress-known: var(--mint-500);
+  --progress-unknown: var(--sherbert-400);
+  --progress-puck-known: var(--mint-600);
+
+  --toast-upgrade-bg: var(--twilight-900);
+  --pulse-callout-border: var(--twilight-400);
+
+  --thumb-flashcard-bg: var(--skyblue-100);
+  --thumb-flashcard-fg: var(--skyblue-500);
+  --thumb-draft-bg: var(--gray-200);
+  --thumb-draft-fg: var(--gray-500);
+  --thumb-study-guide-bg: var(--lilac-100);
+  --thumb-study-guide-fg: var(--lilac-500);
+  --thumb-practice-test-bg: var(--sherbert-100);
+  --thumb-practice-test-fg: var(--sherbert-500);
+  --thumb-expert-solution-bg: var(--mint-100);
+  --thumb-expert-solution-fg: var(--mint-600);
+  --thumb-folder-bg: var(--gray-200);
+  --thumb-folder-fg: var(--gray-600);
+  --thumb-class-bg: var(--gray-200);
+  --thumb-class-fg: var(--gray-600);
+  --thumb-recs-bg: var(--gray-200);
+  --thumb-recs-fg: var(--twilight-500);
+
+  /* ── comp: web ───────────────────────────── */
+  --study-mode-button-bg: var(--gray-200);
+  --study-mode-button-bg-press: var(--gray-300);
+  --study-mode-button-fg: var(--gray-800);
+  --study-mode-button-border: var(--twilight-300);
+}
+
+/* ── Page default: all pages sit on the white base surface ── */
+body {
+  background: var(--surface-base);
+}
+
+/* ── Dark theme (Quizlet "Night mode") — semantic re-maps from variables.json dark values ── */
+[data-theme="dark"] {
+  --surface-base: var(--twilight-900);
+  --surface-base-none: var(--twilight-900-none);
+  --surface-raised: var(--gray-exception-750);
+  --surface-raised-transparent: var(--gray-exception-100-a8);
+  --surface-inverse: var(--gray-300);
+
+  --text-primary: var(--gray-200);
+  --text-secondary: var(--gray-400);
+  --text-inverse: var(--gray-800);
+  --text-highlight: var(--twilight-300);
+  --text-success: var(--mint-400);
+  --text-warning: var(--sherbert-400);
+  --text-error: var(--cherry-300);
+
+  --border-primary: var(--gray-800);
+  --border-transparent: var(--gray-exception-100-a8);
+  --border-success: var(--mint-400);
+  --border-warning: var(--sherbert-500);
+  --border-error: var(--cherry-300);
+
+  --interactive-bg-primary-disabled: var(--gray-700);
+  --interactive-bg-secondary: var(--gray-600);
+  --interactive-bg-secondary-hover: var(--gray-700);
+  --interactive-bg-secondary-press: var(--gray-800);
+  --interactive-bg-secondary-disabled: var(--gray-700);
+  --interactive-bg-tertiary: var(--gray-700);
+  --interactive-bg-tertiary-hover: var(--gray-800);
+  --interactive-bg-tertiary-press: var(--gray-900);
+  --interactive-bg-tertiary-disabled: var(--gray-700);
+
+  --interactive-fg-primary-disabled: var(--gray-600);
+  --interactive-fg-secondary: var(--gray-200);
+  --interactive-fg-secondary-hover: var(--gray-200);
+  --interactive-fg-secondary-press: var(--gray-200);
+  --interactive-fg-tertiary: var(--gray-200);
+  --interactive-fg-disabled: var(--gray-600);
+
+  --interactive-text-fg: var(--twilight-300);
+  --interactive-text-fg-hover: var(--twilight-400);
+  --interactive-text-fg-press: var(--twilight-500);
+  --interactive-text-fg-visited: var(--twilight-200);
+  --interactive-text-bg-hover: var(--gray-800);
+  --interactive-text-bg-press: var(--gray-900);
+  --interactive-text-fg-secondary: var(--gray-200);
+  --interactive-text-fg-secondary-hover: var(--gray-500);
+  --interactive-text-fg-danger: var(--cherry-400);
+
+  --interactive-border: var(--gray-200);
+  --interactive-border-disabled: var(--gray-600);
+
+  --selectable-selected-bg: var(--twilight-800);
+  --selectable-selected-bg-hover: var(--twilight-700);
+  --selectable-selected-fg: var(--twilight-100);
+  --selectable-selected-border: var(--twilight-300);
+
+  --input-bg: var(--gray-700);
+  --input-text-disabled: var(--gray-600);
+
+  --list-item-bg-hover: var(--gray-exception-750);
+  --list-item-bg-press: var(--gray-800);
+
+  --shimmer-bg: var(--gray-exception-100-a8);
+  --shimmer-gradient-edge: var(--gray-100-none);
+  --shimmer-gradient-center: var(--gray-exception-100-a8);
+
+  --pill-metadata-bg: var(--gray-200);
+  --pill-metadata-fg: var(--gray-800);
+  --pill-metadata-secondary-bg: var(--gray-600);
+  --pill-metadata-secondary-fg: var(--gray-200);
+
+  --page-indicator-active: var(--gray-100);
+  --page-indicator-inactive: var(--gray-exception-100-a32);
+
+  --toast-upgrade-bg: var(--gray-300);
+
+  --pulse-callout-border: var(--twilight-300);
+
+  --thumb-flashcard-bg: var(--gray-700);
+  --thumb-flashcard-fg: var(--skyblue-400);
+  --thumb-draft-bg: var(--gray-700);
+  --thumb-draft-fg: var(--gray-600);
+  --thumb-study-guide-bg: var(--gray-700);
+  --thumb-study-guide-fg: var(--lilac-400);
+  --thumb-practice-test-bg: var(--gray-700);
+  --thumb-practice-test-fg: var(--sherbert-400);
+  --thumb-expert-solution-bg: var(--gray-700);
+  --thumb-expert-solution-fg: var(--mint-300);
+  --thumb-folder-bg: var(--gray-700);
+  --thumb-folder-fg: var(--gray-400);
+  --thumb-class-bg: var(--gray-700);
+  --thumb-class-fg: var(--gray-400);
+  --thumb-recs-bg: var(--gray-700);
+  --thumb-recs-fg: var(--twilight-400);
+
+  --study-mode-button-bg: var(--gray-700);
+  --study-mode-button-bg-press: var(--gray-800);
+  --study-mode-button-fg: var(--twilight-200);
+}

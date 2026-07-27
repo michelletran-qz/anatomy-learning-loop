@@ -1,0 +1,87 @@
+/* Assembly — Hurme Geometric Sans 2 (brand typeface)
+   Source: quizlet-design-tokens fonts/ + user-uploaded OTFs */
+
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_Hairline.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_HairlineObl.otf") format("opentype");
+  font-weight: 100;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_Thin.otf") format("opentype");
+  font-weight: 200;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_ThinObl.otf") format("opentype");
+  font-weight: 200;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_LightObl.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_RegularObl.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_SemiBoldObl.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_BoldObl.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hurme Geometric Sans 2";
+  src: url("../fonts/Hurme_Design_-_HurmeGeometricSans2_BlackObl.otf") format("opentype");
+  font-weight: 900;
+  font-style: italic;
+}
